@@ -1,24 +1,24 @@
 # A/B Testing Conversion Analysis
 
 ## Project Overview
-In this project, I analyzed an A/B test to compare two groups: an **ad group** and a **PSA group**. The goal was to understand whether showing ads led to a higher conversion rate than showing a public service announcement.
+In this project, I analyzed an A/B test comparing two groups: an **ad group** and a **PSA group**. The goal was to understand whether showing ads led to a higher conversion rate than showing a public service announcement.
 
-I used Python to clean the dataset, calculate conversion rates, test whether the difference was statistically significant, and estimate the business impact in terms of revenue per visitor.
+I used Python to clean the dataset, compare conversion rates, test whether the difference was statistically significant, and estimate the business impact in terms of revenue per visitor.
 
-What I liked about this project is that it goes beyond just reporting numbers. It answers a practical business question: **Did the treatment actually make a meaningful difference?**
+What I liked about this project is that it moves beyond just reporting numbers. It helps answer a real business question: **Did the treatment actually make a meaningful difference?**
 
 ## Why I Did This Project
-A/B testing is one of the most useful ways to make data-driven decisions. Instead of assuming one strategy works better, you can test two versions and measure the outcome.
+A/B testing is one of the most practical ways to make data-driven decisions. Instead of guessing which strategy works better, you can test two versions and measure the outcome.
 
 This project was built to answer questions like:
 - Did the ad group convert better than the PSA group?
 - Was the difference statistically significant?
-- What does the result mean in business terms?
+- What does the result mean from a business perspective?
 - How can experimentation support better decision-making?
 
 ## Dataset
 - **File used:** `marketing_AB.csv`
-- **Source:** kaggle
+- **Source:** Kaggle
 - **Note:** The raw dataset is not included in this repository.
 
 ## Tools Used
@@ -45,22 +45,23 @@ Here’s the workflow I followed in this project:
 10. Ran a Two-Proportion Z-Test  
 11. Calculated 95% confidence intervals  
 12. Estimated revenue and revenue per visitor  
-13. Visualized the conversion rate difference between the two groups  
+13. Created a bar chart comparing conversion rates  
 
 ## Dataset Snapshot
 From the notebook output:
 
 - **Dataset shape:** 588,101 rows × 7 columns  
-- After removing the extra index column, the analysis used:
-  - `user id`
-  - `test group`
-  - `converted`
-  - `total ads`
-  - `most ads day`
-  - `most ads hour`
+
+After removing the extra index column, the analysis used:
+- `user id`
+- `test group`
+- `converted`
+- `total ads`
+- `most ads day`
+- `most ads hour`
 
 ## Data Quality Checks
-Before running the analysis, I checked the dataset for common issues.
+Before starting the analysis, I checked the dataset for common issues.
 
 ### Missing Values
 The notebook showed no missing values in the main columns.
@@ -70,7 +71,7 @@ I also checked for duplicate users and found:
 
 - **Duplicate users:** 0
 
-This gave confidence that the dataset was clean enough for analysis.
+This gave confidence that the data was clean enough for analysis.
 
 ## Test Groups
 The experiment contains two groups:
@@ -96,7 +97,7 @@ This shows that the ad group converted at a higher rate than the PSA group.
 ## Statistical Testing
 
 ### Chi-Square Test
-I used a **Chi-Square Test of Independence** to test whether conversion was associated with the test group.
+I used a **Chi-Square Test of Independence** to test whether conversion was associated with test group.
 
 #### Result
 - **Chi-Square statistic:** 54.01  
@@ -122,7 +123,7 @@ To better understand the likely range of the true conversion rates, I calculated
 These intervals support the conclusion that the ad group had a higher conversion rate.
 
 ## Revenue Impact
-To connect the experiment to business value, the notebook estimated revenue using an assumed value of:
+To connect the experiment to business value, the notebook estimates revenue using an assumed value of:
 
 - **Price per conversion:** $299
 
@@ -141,10 +142,10 @@ The notebook includes a simple bar chart comparing conversion rates between:
 - **Ad**
 - **PSA**
 
-This makes the performance difference easier to understand visually.
+This makes the result easier to understand visually.
 
 ## What This Project Shows
-This project shows how A/B testing can be used to move from guesswork to evidence.
+This project shows how A/B testing can help move from assumption to evidence.
 
 Instead of assuming ads perform better, I tested the difference using:
 - conversion rate comparison
@@ -152,7 +153,7 @@ Instead of assuming ads perform better, I tested the difference using:
 - confidence intervals
 - estimated business impact
 
-That makes the analysis much more useful for decision-making.
+That makes the result more useful for real decision-making.
 
 ## Business Takeaway
 Based on this analysis, the ad treatment outperformed the PSA treatment in both conversion rate and estimated revenue per visitor.
@@ -165,7 +166,7 @@ In a real business setting, this kind of result could support decisions such as:
 ## Limitations
 This project was useful for understanding experimental analysis, but there are still a few limitations:
 
-- the test groups are very uneven in size
+- the test groups are uneven in size
 - the revenue analysis is based on an assumed fixed value of $299 per conversion
 - the notebook focuses on overall conversion rather than deeper subgroup analysis
 - effect size and power analysis were not included in the code
@@ -183,9 +184,9 @@ These would be good next steps in a more advanced version of the project.
 4. Run the notebook cells step by step  
 
 ## Future Improvements
-- Add effect size calculation
-- Add statistical power analysis
-- Explore results by subgroup or ad exposure level
-- Add more visualizations for confidence intervals and group comparison
-- Build a short business summary report for stakeholders
+- Add effect size calculation  
+- Add statistical power analysis  
+- Explore results by subgroup or ad exposure level  
+- Add more visualizations for confidence intervals and group comparison  
+- Build a short business summary report for stakeholders  
 
